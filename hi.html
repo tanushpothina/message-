@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Sirisha ❤️</title>
+
+    <!-- Bootstrap CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Great+Vibes&family=Playfair+Display:wght@500&display=swap" rel="stylesheet">
+
+    <style>
+        html {
+            height: 100%;
+        }
+        body {
+            background: linear-gradient(117deg, #ff41f7 0%, rgba(255, 73, 73, 0.81) 100%);
+            overflow-x: hidden;
+            text-align: center;
+        }
+        h1 {
+            color: white;
+            font-size: 64px;
+            font-family: 'Great Vibes', cursive;
+        }
+        .btn {
+            color: gray;
+            background-color: white;
+            border: none;
+            border-radius: 50px;
+            width: 200px;
+            height: 50px;
+            margin: 25px 10px;
+            font-weight: bold;
+        }
+        .btn:hover {
+            background-color: #ff4690;
+            border: 2px solid white;
+            color: white;
+        }
+        @media (max-width: 1148px) {
+            h1 { font-size: 50px; }
+            .btn { width: 150px; height: 40px; }
+        }
+        @media (max-width: 795px) {
+            h1 { font-size: 40px; }
+        }
+        #showMessage {
+            display: none;
+            max-width: 900px;
+            margin: auto;
+            color: white;
+            font-size: 22px;
+            line-height: 1.8;
+            font-family: 'Playfair Display', serif;
+            text-align: justify;
+        }
+        #showMessage h1 {
+            font-family: 'Great Vibes', cursive;
+            font-size: 60px;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        /* Floating Hearts */
+        .heart {
+            position: fixed;
+            bottom: -10px;
+            font-size: 1.5rem;
+            animation: floatUp 5s linear infinite;
+            z-index: -1;
+        }
+        @keyframes floatUp {
+            0% { transform: translateY(0) scale(1); opacity: 1; }
+            100% { transform: translateY(-100vh) scale(0.5); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- First Screen -->
+    <div class="position-absolute top-50 start-50 translate-middle" id="parentElement">
+        <h1>Sirisha ❤️ Will you forgive me and be my forever?</h1>
+        <div class="d-flex justify-content-center">
+            <button onclick="propose()" class="btn">Yes!</button>
+            <button onclick="propose()" class="btn">Of Course, Yes!</button>
+        </div>
+    </div>
+
+    <!-- Second Screen -->
+    <div class="position-absolute top-50 start-50 translate-middle text-center" id="showMessage">
+        <lottie-player src="https://assets1.lottiefiles.com/packages/lf20_utsfwa3k.json" background="transparent" speed="1" style="width: 300px; height: 300px;" loop autoplay></lottie-player>
+        <h1>I Love You, Sirisha ❤️</h1>
+        <p>
+            Happy 14th Month Anniversary, my love ❤️<br><br>
+            These past few days… I know I’ve been the reason for our fights, for your tears, and for those moments where your smile faded. 
+            I’m truly sorry, my baby. You don’t deserve a single bit of pain from me — you deserve only happiness, love, and peace.<br><br>
+            You’ve been carrying so much on your shoulders — work, home, parents, your sister, and still… you somehow take care of me with so much love. 
+            I don’t know how you do it all, but I’m beyond grateful that I get to call such an amazing woman mine.<br><br>
+            I promise to be more patient, to listen more, and to love you in a way that makes you feel safe and cherished every single day. 
+            I want to be the reason you smile, not the reason you cry.<br><br>
+            You are my heart, my safe place, and my forever. Thank you for loving me even when I’m not at my best. 
+            Today, I just want to hold you, forget the past, and look forward to all the beautiful days ahead.<br><br>
+            I love you endlessly, my queen… always and forever ❤️🌸
+        </p>
+    </div>
+
+    <!-- LottieFiles CDN -->
+    <script src="https://unpkg.com/@lottiefiles/lottie-player@latest/dist/lottie-player.js"></script>
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        function propose() {
+            document.getElementById("parentElement").style.display = "none";
+            document.getElementById("showMessage").style.display = "block";
+            createHearts();
+        }
+
+        function createHearts() {
+            const colors = ["#ff4d6d", "#ff69b4", "#ff1493", "#ff85a2"];
+            setInterval(() => {
+                const heart = document.createElement("div");
+                heart.classList.add("heart");
+                heart.style.left = Math.random() * 100 + "vw";
+                heart.style.animationDuration = (Math.random() * 3 + 2) + "s";
+                heart.style.color = colors[Math.floor(Math.random() * colors.length)];
+                heart.innerHTML = "❤️";
+                document.body.appendChild(heart);
+                setTimeout(() => { heart.remove(); }, 5000);
+            }, 300);
+        }
+    </script>
+</body>
+</html>
